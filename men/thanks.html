@@ -11,10 +11,11 @@
 <div class="badge"><i></i><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#b8781c" stroke="#3a2010" stroke-width="3" stroke-linejoin="round" d="M50 6 61 35 92 36 67 55 76 85 50 67 24 85 33 55 8 36 39 35Z"/><g fill="#3a2010"><circle cx="50" cy="6" r="5"/><circle cx="92" cy="36" r="5"/><circle cx="76" cy="85" r="5"/><circle cx="24" cy="85" r="5"/><circle cx="8" cy="36" r="5"/><path d="M47 34h6v9h8v6h-8v17h-6V49h-8v-6h8z"/></g></svg><i></i></div>
 <h2>Welcome, brother</h2>
 <p class="lead">We have your name. We'll be in touch soon about what's next for the men's ministry.</p>
-<p id="table" hidden><a class="next" href="./">Next man up</a><br><span class="fine">Starting over in <b id="n">8</b> seconds</span></p>
+<p id="table"><a class="next" href="./">Next man up</a><br><span class="fine" id="count" hidden>Starting over in <b id="n">8</b> seconds</span></p>
 </main>
 <script>
-try{if(localStorage.menTable==="1"&&top===self){var t=document.getElementById("table"),n=8,s=document.getElementById("n");t.hidden=false;setInterval(function(){n--;if(n<=0){location.replace("./");return}s.textContent=n},1000)}}catch(e){}
+try{var m=localStorage.menTable,ipad=/iPad/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(top===self&&(m==="1"||(ipad&&m!=="0"))){var n=8,s=document.getElementById("n");document.getElementById("count").hidden=false;setInterval(function(){n--;if(n<=0){location.replace("./");return}s.textContent=n},1000)}}catch(e){}
 </script>
 </body>
 </html>

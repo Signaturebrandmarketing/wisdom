@@ -15,8 +15,16 @@
 <p class="fine">By signing up, you're OK with the men's ministry at Greater Works calling, texting or emailing you about the ministry. We won't share your information.</p>
 </main>
 <script>
-// Table mode (iPad): opened once with ?table=1, then remembered on that device.
-try{var q=new URLSearchParams(location.search);if(q.get("table")==="1")localStorage.menTable="1";if(q.get("table")==="0")localStorage.removeItem("menTable")}catch(e){}
+// Table mode: opened once with ?table=1 (remembered on that device). iPads are treated as the table device automatically.
+try{var q=new URLSearchParams(location.search);if(q.get("table")==="1")localStorage.menTable="1";if(q.get("table")==="0")localStorage.menTable="0"}catch(e){}
+// The form sits in a frame and Safari can block its own jump, so this page moves on when the form reports a saved sign-up.
+(function(){var f=document.getElementById("f"),done=false;
+addEventListener("message",function(e){
+  if(done||!/^https:\/\/([a-z0-9-]+\.)*(leadconnectorhq|msgsndr)\.com$/.test(e.origin)||e.source!==f.contentWindow)return;
+  var d=e.data;if(!Array.isArray(d)||d[0]!=="set-sticky-contacts"||d[1]!=="_ud"||!d[2])return;
+  done=true;setTimeout(function(){location.href="thanks.html"},350)});
+// Coming back to this page always starts with a blank form.
+addEventListener("pageshow",function(e){if(e.persisted)location.reload()})})();
 </script>
 </body>
 </html>
